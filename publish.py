@@ -25,6 +25,9 @@ open("docs/index.html","w",encoding="utf-8").write('<!doctype html>\n<html lang=
   '<meta name="description" content="Study notes, theory answers, numericals and a study tracker for III semester B.Tech Mechanical (UVCE scheme 2026).">\n'
   +reset+"\n"+head+"\n</head>\n<body>\n"+body+"\n</body>\n</html>\n")
 open("docs/.nojekyll","w").close()
+# extra standalone pages (e.g. the SoM formula sheet from ../../formula-sheet/build.py)
+for f in sorted(os.listdir("pages")) if os.path.isdir("pages") else []:
+    if f.endswith(".html"): shutil.copy(os.path.join("pages",f),os.path.join("docs",f))
 # credits for every photo that ships
 rows=[]
 for u in pub:
@@ -34,7 +37,7 @@ open("CREDITS.md","w",encoding="utf-8").write("# Photo credits\n\nAll photos com
   "| File | Shows | Author | Licence | Source |\n|---|---|---|---|---|\n"+"\n".join(rows)+"\n")
 # stage only public-safe paths
 paths=["README.md","CREDITS.md",".gitignore","published.json","units.json","NOTES_SPEC.md","index.src.html","lint.py","build.py","preview.py","publish.py",
-       "tools/tex2svg.js","tools/package.json","tools/package-lock.json","docs"]
+       "tools/tex2svg.js","tools/package.json","tools/package-lock.json","docs","pages"]
 paths+= [f"content/{u}.html" for u in pub]+[f"manifest/{u}.json" for u in pub]+[f for f in files if f.startswith("img/")]
 subprocess.run(["git","add","--",*[p for p in paths if os.path.exists(p)]],check=True)
 st=subprocess.run(["git","diff","--cached","--name-only"],capture_output=True,text=True).stdout.split()
