@@ -417,6 +417,8 @@
     <aside class="warn"><b>Common mistake.</b> Do not use the applied load at a section as the force in a segment. Each segment carries the <i>sum</i> of the forces on one side of it. Check your segment force from the other side too: the answer must be the same.</aside>
     <p>A simple way to find a segment force: stand inside the segment and look to the left. A force at the left end that points <i>away</i> from the segment (to the left) pulls it, so it is tension. A force that points <i>towards</i> the segment pushes it, so it is compression. Add all the forces on the left side with these signs.</p>
 
+    <aside class="note"><b>Bar fixed at both ends (statically indeterminate bar).</b> If both ends of a bar are fixed to rigid walls, equilibrium alone cannot give the two reactions. Use one more condition: the walls do not move, so the <i>total change in length is zero</i>. Method: (1) let the reaction at A be R<sub>A</sub>; (2) write the force in each segment in terms of R<sub>A</sub>; (3) put \( \sum \dfrac{P_i L_i}{A_i E_i} = 0 \) and solve for R<sub>A</sub>; (4) get R<sub>B</sub> from equilibrium. Solved example: Numerical N14.</aside>
+
     <h3 id="sm-u1-c-varying">10. Bars of varying section</h3>
     <p>A stepped bar has parts of different areas (Fig. 1.9). The same load P passes through each part, but each part has its own stress and extension. The total extension is the sum:</p>
     <figure class="fig" id="sm-u1-f-stepped">
@@ -1479,6 +1481,98 @@
       <p class="final">Answer: P<sub>steel</sub> = 297.3 kN, P<sub>brass</sub> = 202.7 kN; σ<sub>steel</sub> = 86.0 N/mm², σ<sub>brass</sub> = 43.0 N/mm²; shortening = 0.645 mm</p>
     </article>
 
+    <article class="num" id="sm-u1-n13">
+      <h3>N13. A steel specimen of 25 mm diameter and 200 mm gauge length is tested to destruction. Under a load of 80 kN the extension is 0.16 mm. The load at the elastic limit is 160 kN and the maximum load is 180 kN. The total extension at fracture is 56 mm and the diameter at the neck is 18 mm. Find (i) the stress at the elastic limit, (ii) Young's modulus, (iii) the percentage elongation, (iv) the percentage reduction in area, (v) the ultimate tensile stress.</h3>
+      <p class="q-src">Class notes Ex 2.4 (tension test)</p>
+      <aside class="tip"><b>Which area?</b> All the "stresses" of a tension test (elastic limit, ultimate, breaking) are nominal stresses: load ÷ <i>original</i> area. Use the neck area only for the reduction in area (and for true stress).</aside>
+      <ol class="steps">
+        <li>Original area: \( A_0 = \frac{\pi}{4}(25)^2 = 490.87 \text{ mm}^2 \).</li>
+        <li>Stress at the elastic limit: \( \sigma_e = \dfrac{160\times10^3}{490.87} = 325.9 \text{ N/mm}^2 \).</li>
+        <li>Young's modulus (inside the elastic range, 80 kN): \( E = \dfrac{PL}{A\,\delta} = \dfrac{80\times10^3\times200}{490.87\times0.16} = 2.037\times10^5 \text{ N/mm}^2 \).</li>
+        <li>Percentage elongation: \( \dfrac{L_f - L_0}{L_0}\times100 = \dfrac{56}{200}\times100 = 28\,\% \).</li>
+        <li>Neck area: \( A_f = \frac{\pi}{4}(18)^2 = 254.47 \text{ mm}^2 \). Reduction in area: \( \dfrac{A_0 - A_f}{A_0}\times100 = \dfrac{25^2 - 18^2}{25^2}\times100 = 48.16\,\% \).</li>
+        <li>Ultimate tensile stress: \( \sigma_u = \dfrac{180\times10^3}{490.87} = 366.7 \text{ N/mm}^2 \).</li>
+      </ol>
+      <p class="final">Answer: σ<sub>e</sub> = 325.9 N/mm²; E = 2.04 × 10⁵ N/mm²; elongation = 28 %; reduction in area = 48.16 %; σ<sub>u</sub> = 366.7 N/mm²</p>
+    </article>
+
+    <article class="num" id="sm-u1-n14">
+      <h3>N14. A bar AB of 25 mm diameter and 800 mm length is rigidly fixed at both ends A and B. A force of 30 kN acts to the right at C and a force of 60 kN acts to the left at D, where AC = 275 mm, CD = 150 mm and DB = 375 mm. Find the reactions at the two ends, the stress in each portion and the change in length of each portion. E = 200 GPa.</h3>
+      <p class="q-src">Class notes Ex 2.15 (bar fixed at both ends)</p>
+      <aside class="note"><b>Data note.</b> The class notes write E = 200 MPa; the working uses 2 × 10⁵ N/mm² (= 200 GPa), which is correct for steel.</aside>
+      <figure class="fig" id="sm-u1-f-n14">
+<svg viewBox="0 0 640 230" role="img" aria-label="Bar fixed between two walls with 30 kN to the right at C and 60 kN to the left at D">
+<defs><marker id="sm-u1-arw-n14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="solid"/></marker></defs>
+<rect x="44" y="50" width="26" height="120" class="fill-hatch"/>
+<line x1="70" y1="50" x2="70" y2="170" class="ln thick"/>
+<rect x="570" y="50" width="26" height="120" class="fill-hatch"/>
+<line x1="570" y1="50" x2="570" y2="170" class="ln thick"/>
+<rect x="70" y="95" width="500" height="30" class="ln fill-soft"/>
+<line x1="242" y1="95" x2="242" y2="125" class="ln thin dash"/>
+<line x1="336" y1="95" x2="336" y2="125" class="ln thin dash"/>
+<line x1="200" y1="80" x2="240" y2="80" class="ln acc" marker-end="url(#sm-u1-arw-n14)"/>
+<text x="190" y="72" class="lbl-sm">30 kN</text>
+<line x1="380" y1="80" x2="338" y2="80" class="ln acc" marker-end="url(#sm-u1-arw-n14)"/>
+<text x="352" y="72" class="lbl-sm">60 kN</text>
+<text x="82" y="116" class="lbl-sm">A</text>
+<text x="246" y="116" class="lbl-sm">C</text>
+<text x="340" y="116" class="lbl-sm">D</text>
+<text x="550" y="116" class="lbl-sm">B</text>
+<text x="450" y="116" class="lbl-sm">⌀ 25</text>
+<line x1="70" y1="150" x2="242" y2="150" class="ln thin" marker-start="url(#sm-u1-arw-n14)" marker-end="url(#sm-u1-arw-n14)"/>
+<text x="140" y="168" class="lbl-sm">275</text>
+<line x1="242" y1="150" x2="336" y2="150" class="ln thin" marker-start="url(#sm-u1-arw-n14)" marker-end="url(#sm-u1-arw-n14)"/>
+<text x="275" y="168" class="lbl-sm">150</text>
+<line x1="336" y1="150" x2="570" y2="150" class="ln thin" marker-start="url(#sm-u1-arw-n14)" marker-end="url(#sm-u1-arw-n14)"/>
+<text x="440" y="168" class="lbl-sm">375</text>
+<text x="320" y="205" class="lbl-sm" text-anchor="middle">Both ends fixed: total change in length = 0</text>
+</svg>
+<figcaption>Fig. N14 — Bar fixed at both ends with two intermediate loads (dimensions in mm).</figcaption>
+</figure>
+      <ol class="steps">
+        <li>Area: \( A = \frac{\pi}{4}(25)^2 = 490.87 \text{ mm}^2 \); E = 2 × 10⁵ N/mm².</li>
+        <li>Let the wall at A push the bar to the right with R<sub>A</sub> (kN). Then portion AC is in compression, force R<sub>A</sub>.</li>
+        <li>Portion CD (look left of the cut: R<sub>A</sub> and 30 kN, both to the right, both push): compression \( R_A + 30 \).</li>
+        <li>Portion DB (add the 60 kN to the left): force \( 30 - R_A \) in tension (if it comes out positive).</li>
+        <li>Compatibility (walls do not move): \( \dfrac{1}{AE}\left[-275R_A - 150(30 + R_A) + 375(30 - R_A)\right] = 0 \).</li>
+        <li>\( -800R_A + 6750 = 0 \Rightarrow R_A = 8.4375 \text{ kN} \) (to the right). Equilibrium: \( R_B = 30 - 8.4375 = 21.5625 \text{ kN} \) (also to the right: the wall at B pulls the bar).</li>
+        <li>Stresses: \( \sigma_{AC} = \dfrac{8437.5}{490.87} = 17.19 \) (C); \( \sigma_{CD} = \dfrac{38437.5}{490.87} = 78.30 \) (C); \( \sigma_{DB} = \dfrac{21562.5}{490.87} = 43.93 \text{ N/mm}^2 \) (T).</li>
+        <li>Changes in length \( \delta = \sigma L/E \): AC = 17.19 × 275/2 × 10⁵ = 0.0236 mm (shortening); CD = 78.30 × 150/2 × 10⁵ = 0.0587 mm (shortening); DB = 43.93 × 375/2 × 10⁵ = 0.0824 mm (extension). Check: −0.0236 − 0.0587 + 0.0824 = 0 ✓.</li>
+      </ol>
+      <p class="final">Answer: R<sub>A</sub> = 8.44 kN, R<sub>B</sub> = 21.56 kN; σ<sub>AC</sub> = 17.19 N/mm² (C), σ<sub>CD</sub> = 78.30 N/mm² (C), σ<sub>DB</sub> = 43.93 N/mm² (T); δ<sub>AC</sub> = −0.0236 mm, δ<sub>CD</sub> = −0.0587 mm, δ<sub>DB</sub> = +0.0824 mm</p>
+    </article>
+
+    <article class="num" id="sm-u1-n15">
+      <h3>N15. A steel flat 10 mm thick tapers uniformly from 60 mm to 40 mm in width over a length of 600 mm. Find its extension under an axial load of 60 kN. What is the percentage error if the average area is used to calculate the extension? E = 2 × 10⁵ N/mm². Also show that, for a round bar tapering from (d + a) to (d − a), the error of using the mean diameter d is \( 100\,a^2/d^2 \) %.</h3>
+      <p class="q-src">Class notes Ex 2.11 and Ex 2.13</p>
+      <ol class="steps">
+        <li>Tapering flat: \( \delta = \dfrac{PL}{tE(b_1 - b_2)}\ln\dfrac{b_1}{b_2} = \dfrac{60000\times600}{10\times2\times10^5\times20}\ln\dfrac{60}{40} = 0.9\times0.4055 = 0.3649 \text{ mm} \). (The log is the natural log.)</li>
+        <li>Average area: \( A_{av} = \dfrac{60\times10 + 40\times10}{2} = 500 \text{ mm}^2 \); \( \delta' = \dfrac{60000\times600}{500\times2\times10^5} = 0.360 \text{ mm} \).</li>
+        <li>Error: \( \dfrac{0.3649 - 0.360}{0.3649}\times100 = 1.35\,\% \). The average area always gives a slightly smaller extension.</li>
+        <li>Round bar, exact: \( \delta = \dfrac{4PL}{\pi E d_1 d_2} = \dfrac{4PL}{\pi E (d+a)(d-a)} = \dfrac{4PL}{\pi E (d^2 - a^2)} \).</li>
+        <li>With the mean diameter d: \( \delta' = \dfrac{4PL}{\pi E d^2} \).</li>
+        <li>Error: \( \dfrac{\delta - \delta'}{\delta}\times100 = \left[1 - \dfrac{d^2 - a^2}{d^2}\right]\times100 = \dfrac{100\,a^2}{d^2}\,\% \).</li>
+      </ol>
+      <p class="final">Answer: δ = 0.365 mm; with average area δ = 0.360 mm; error = 1.35 %. Round bar: error = 100a²/d² %</p>
+    </article>
+
+    <article class="num" id="sm-u1-n16">
+      <h3>N16. A rigid platform carries 200 kN. It rests on three pillars: two aluminium pillars (area 1000 mm² each, length 200 mm) and a central steel pillar (area 800 mm², length 250 mm, standing in a recess 50 mm deep so that all three pillars touch the platform). Find the stress in each pillar. What additional load can the platform take if the working stresses are 65 N/mm² in aluminium and 150 N/mm² in steel? E<sub>Al</sub> = 1 × 10⁵ N/mm², E<sub>steel</sub> = 2 × 10⁵ N/mm².</h3>
+      <p class="q-src">Class notes Ex 2.25</p>
+      <aside class="note"><b>Data note.</b> The class notes write "platform of 20 kN" in the question, but the figure and the working use 200 kN. This version uses 200 kN.</aside>
+      <ol class="steps">
+        <li>Equilibrium: \( 2P_a + P_s = 200 \text{ kN} \).</li>
+        <li>Compatibility (rigid platform, all pillars shorten by the same δ): \( \dfrac{P_s\times250}{800\times2\times10^5} = \dfrac{P_a\times200}{1000\times1\times10^5} \Rightarrow P_s = 1.28\,P_a \).</li>
+        <li>\( 2P_a + 1.28P_a = 200 \Rightarrow P_a = 60.98 \text{ kN} \); \( P_s = 78.05 \text{ kN} \).</li>
+        <li>Stresses: \( \sigma_a = 60\,976/1000 = 60.98 \text{ N/mm}^2 \); \( \sigma_s = 78\,049/800 = 97.56 \text{ N/mm}^2 \) (both compressive).</li>
+        <li>Stress ratio is fixed: \( \sigma_s = 1.28\,P_a/800 \). If aluminium reaches 65 N/mm²: \( P_a = 65 \text{ kN} \), \( P_s = 83.2 \text{ kN} \) (σ<sub>s</sub> = 104 N/mm² &lt; 150 ✓). Total = 2(65) + 83.2 = 213.2 kN.</li>
+        <li>If steel reaches 150 N/mm²: \( P_s = 120 \text{ kN} \), \( P_a = 93.75 \text{ kN} \) (σ<sub>a</sub> = 93.75 &gt; 65 ✗). So aluminium governs.</li>
+        <li>Safe total load = 213.2 kN. Additional load = 213.2 − 200 = 13.2 kN.</li>
+      </ol>
+      <aside class="warn"><b>Common mistake.</b> Do not add the two "full" capacities. Both materials always shorten together, so the material that reaches its limit first decides the safe load.</aside>
+      <p class="final">Answer: σ<sub>Al</sub> = 60.98 N/mm², σ<sub>steel</sub> = 97.56 N/mm²; safe load = 213.2 kN, so additional load = 13.2 kN</p>
+    </article>
+
     <h3 id="sm-u1-practice">Practice problems</h3>
 
     <article class="num practice" id="sm-u1-p1">
@@ -1528,6 +1622,32 @@
       <h3>P8. For a material, E = 2 × 10⁵ N/mm² and K = 1.5 × 10⁵ N/mm². Find Poisson's ratio and the modulus of rigidity.</h3>
       <p class="q-src">Syllabus topic</p>
       <p class="final">Answer: μ = 0.278; G = 0.783 × 10⁵ N/mm²</p>
+    </article>
+
+    <article class="num practice" id="sm-u1-p9">
+      <h3>P9. A bar of 1000 mm length and 30 mm diameter is centrally bored for 400 mm of its length; the bore diameter is 10 mm. Under a load of 25 kN the extension of the bar is 0.185 mm. Find the modulus of elasticity of the bar.</h3>
+      <p class="q-src">Class notes Ex 2.8</p>
+      <p class="final">Answer: A<sub>solid</sub> = 706.9 mm², A<sub>bored</sub> = 628.3 mm²; E = 2.01 × 10⁵ N/mm²</p>
+    </article>
+    <article class="num practice" id="sm-u1-p10">
+      <h3>P10. A stepped flat bar, 20 mm thick, has a part 40 mm wide and 500 mm long (E = 2 × 10⁵ N/mm²) and a part 30 mm wide and 750 mm long (E = 1 × 10⁵ N/mm²). Find the extension under a pull of 25 kN.</h3>
+      <p class="q-src">Class notes Ex 2.7</p>
+      <p class="final">Answer: δ = 0.0781 + 0.3125 = 0.391 mm (the class notes show 0.3208 mm because 50 is used in place of 500 mm)</p>
+    </article>
+    <article class="num practice" id="sm-u1-p11">
+      <h3>P11. A bar, 160 mm + 240 mm + 160 mm long, has end parts of 25 mm diameter and a middle part of 20 mm diameter. In a test, a load of 40 kN gives a total extension of 0.285 mm. Find Young's modulus.</h3>
+      <p class="q-src">Class notes Ex 2.6</p>
+      <p class="final">Answer: E = 1.99 × 10⁵ N/mm²</p>
+    </article>
+    <article class="num practice" id="sm-u1-p12">
+      <h3>P12. A circular rod of 100 mm diameter and 500 mm length carries an axial tensile force of 1000 kN. Find the modulus of rigidity, the bulk modulus and the change in volume. E = 2 × 10⁵ N/mm², μ = 0.3.</h3>
+      <p class="q-src">Class notes Ex 2.38</p>
+      <p class="final">Answer: G = 0.769 × 10⁵ N/mm², K = 1.667 × 10⁵ N/mm²; σ = 127.3 N/mm², e<sub>v</sub> = 25.46 × 10⁻⁵; ΔV = 1000 mm³ (increase)</p>
+    </article>
+    <article class="num practice" id="sm-u1-p13">
+      <h3>P13. A bar 500 mm long has a rectangular section 20 mm × 40 mm. It carries 40 kN tension on the 20 × 40 faces, 200 kN compression on the 20 × 500 faces and 300 kN tension on the 40 × 500 faces. Find the change in volume. E = 2 × 10⁵ N/mm², μ = 0.3.</h3>
+      <p class="q-src">Class notes Ex 2.39</p>
+      <p class="final">Answer: σ<sub>x</sub> = 50 (T), σ<sub>y</sub> = 20 (C), σ<sub>z</sub> = 15 (T) N/mm²; e<sub>x</sub> = 51.5/E, e<sub>y</sub> = −39.5/E, e<sub>z</sub> = 6/E; e<sub>v</sub> = 18/E; ΔV = 36 mm³ (increase)</p>
     </article>
   </section>
 

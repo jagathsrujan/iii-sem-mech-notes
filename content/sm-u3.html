@@ -1364,6 +1364,83 @@
       <p class="final">Answer: W = 4.42 kN (bending governs; shear alone would allow 26.5 kN)</p>
     </article>
 
+    <article class="num" id="sm-u3-n11">
+      <h3>N11. A cast iron beam has an I-section with a top flange 80 mm × 40 mm, a web 120 mm × 20 mm and a bottom flange 160 mm × 40 mm (overall depth 200 mm). The tensile stress must not exceed 30 N/mm² and the compressive stress 90 N/mm². Find the maximum UDL the beam can carry over a simply supported span of 6 m if the larger flange is in tension.</h3>
+      <p class="q-src">Class notes Ex 6.4 (different permissible stresses in tension and compression)</p>
+      <ol class="steps">
+        <li>Centroid from the bottom: \( \bar y = \dfrac{160\times40\times20 + 120\times20\times100 + 80\times40\times180}{6400 + 2400 + 3200} = \dfrac{944\,000}{12\,000} = 78.67 \text{ mm} \). So \( y_t = 78.67 \text{ mm} \) (bottom, tension) and \( y_c = 200 - 78.67 = 121.33 \text{ mm} \) (top, compression).</li>
+        <li>Moment of inertia about the N.A. (parallel axis theorem): bottom flange \( \frac{160\times40^3}{12} + 6400(58.67)^2 = 22.88\times10^6 \); web \( \frac{20\times120^3}{12} + 2400(21.33)^2 = 3.97\times10^6 \); top flange \( \frac{80\times40^3}{12} + 3200(101.33)^2 = 33.29\times10^6 \). \( I = 60.14\times10^6 \text{ mm}^4 \).</li>
+        <li>Moment allowed by tension: \( M_t = \sigma_t\dfrac{I}{y_t} = 30\times\dfrac{60.14\times10^6}{78.67} = 22.93\times10^6 \text{ N·mm} \).</li>
+        <li>Moment allowed by compression: \( M_c = 90\times\dfrac{60.14\times10^6}{121.33} = 44.61\times10^6 \text{ N·mm} \).</li>
+        <li>The safe moment of resistance is the smaller one: \( M_R = 22.93 \text{ kN·m} \) (tension governs).</li>
+        <li>For a simply supported UDL, \( M_{max} = \dfrac{wL^2}{8} = \dfrac{w\times6^2}{8} = 4.5w \). So \( 4.5w = 22.93 \Rightarrow w = 5.10 \text{ kN/m} \).</li>
+      </ol>
+      <aside class="exam"><b>Why the larger flange goes on the tension side.</b> Cast iron is weak in tension and strong in compression. The larger flange pulls the N.A. towards it, so y<sub>t</sub> is small and the tensile stress stays low.</aside>
+      <p class="final">Answer: ȳ = 78.67 mm from the bottom; I = 60.14 × 10⁶ mm⁴; M<sub>R</sub> = 22.93 kN·m (tension governs); safe UDL w = 5.10 kN/m</p>
+    </article>
+
+    <article class="num" id="sm-u3-n12">
+      <h3>N12. An I-section beam has flanges 200 mm wide and 25 mm thick, a web 20 mm thick and an overall depth of 500 mm. At a certain section the bending moment is M. Find what percentage of M is resisted by the flanges and by the web.</h3>
+      <p class="q-src">Class notes Ex 6.5</p>
+      <ol class="steps">
+        <li>Let f = the maximum bending stress (at y = 250 mm). At a distance y from the N.A., the stress is \( \sigma = \dfrac{y}{250}f \).</li>
+        <li>A strip of the flange, width 200 and thickness dy, carries the force \( \dfrac{y}{250}f\times200\,dy \). Its moment about the N.A. is \( \dfrac{200}{250}f\,y^2\,dy \).</li>
+        <li>Both flanges (y from 225 to 250 mm): \( M_f = 2\int_{225}^{250}\dfrac{200}{250}f\,y^2\,dy = 1.6f\left[\dfrac{y^3}{3}\right]_{225}^{250} = 2\,258\,333\,f \).</li>
+        <li>Whole section: \( I = \dfrac{200\times500^3 - 180\times450^3}{12} = 716.46\times10^6 \text{ mm}^4 \); \( M = f\dfrac{I}{250} = 2\,865\,833\,f \).</li>
+        <li>Flanges: \( \dfrac{2\,258\,333}{2\,865\,833}\times100 = 78.8\,\% \). Web: \( 100 - 78.8 = 21.2\,\% \).</li>
+      </ol>
+      <aside class="tip"><b>The idea in one line.</b> The flanges are about half of the area here (10 000 of 19 000 mm²), but they carry about 79 % of the moment, because they sit far from the N.A. where the stress is high. This is why an I-section is economical.</aside>
+      <p class="final">Answer: flanges resist 78.8 % of M; the web resists 21.2 % of M</p>
+    </article>
+
+    <article class="num" id="sm-u3-n13">
+      <h3>N13. A wooden beam 150 mm wide and 250 mm deep is simply supported over a span of 5 m. A concentrated load W acts at a distance a from the left support. The maximum bending stress in the beam is 11.2 N/mm² and the maximum shear stress is 0.7 N/mm². Find W and a.</h3>
+      <p class="q-src">Class notes Ex 6.21 (bending and shear together)</p>
+      <ol class="steps">
+        <li>Take a &lt; L/2. Then R<sub>A</sub> = W(L − a)/L is the larger reaction. It is the maximum shear force, and the maximum BM (under the load) is \( M = R_A\,a \).</li>
+        <li>Bending: \( Z = \dfrac{bd^2}{6} = \dfrac{150\times250^2}{6} = 1.5625\times10^6 \text{ mm}^3 \); \( M = 11.2\times1.5625\times10^6 = 17.5\times10^6 \text{ N·mm} \).</li>
+        <li>Shear (rectangle: \( \tau_{max} = 1.5\,F/bd \)): \( 0.7 = \dfrac{1.5F}{150\times250} \Rightarrow F = R_A = 17\,500 \text{ N} \).</li>
+        <li>Divide: \( a = \dfrac{M}{R_A} = \dfrac{17.5\times10^6}{17\,500} = 1000 \text{ mm} = 1 \text{ m} \).</li>
+        <li>Load: \( R_A = \dfrac{W(5000 - 1000)}{5000} = 17\,500 \Rightarrow W = 21\,875 \text{ N} = 21.875 \text{ kN} \).</li>
+      </ol>
+      <p class="final">Answer: a = 1 m (from the left support); W = 21.875 kN</p>
+    </article>
+
+    <article class="num" id="sm-u3-n14">
+      <h3>N14. A T-section has a flange 100 mm × 12 mm and a web 12 mm thick, with an overall depth of 100 mm (web 88 mm). It carries a shear force of 20 kN. Draw the shear stress distribution across the depth and mark the values at the salient points.</h3>
+      <p class="q-src">Class notes Ex 6.16</p>
+      <figure class="fig" id="sm-u3-f-n14">
+<svg viewBox="0 0 640 230" role="img" aria-label="T-section and its shear stress distribution with a jump at the flange-web junction and the maximum at the neutral axis">
+<rect x="60" y="30" width="160" height="19" class="ln fill-hatch"/>
+<rect x="131" y="49" width="19" height="141" class="ln fill-hatch"/>
+<line x1="40" y1="77" x2="240" y2="77" class="ln thin hid"/>
+<text x="245" y="81" class="lbl-sm">N.A.</text>
+<text x="140" y="22" class="lbl-sm" text-anchor="middle">100</text>
+<text x="34" y="44" class="lbl-sm" text-anchor="end">12</text>
+<text x="160" y="140" class="lbl-sm">12</text>
+<text x="34" y="130" class="lbl-sm" text-anchor="end">88</text>
+<text x="34" y="81" class="lbl-sm" text-anchor="end">29.4</text>
+<line x1="330" y1="30" x2="330" y2="190" class="ln"/>
+<line x1="330" y1="49" x2="508" y2="49" class="ln thin dash"/>
+<line x1="330" y1="77" x2="520" y2="77" class="ln thin hid"/>
+<path d="M330,30 Q348,40 351,49 L508,49 Q520,63 520,77 Q520,134 330,190" class="ln acc" fill="none"/>
+<text x="356" y="68" class="lbl-sm">2.67 (flange)</text>
+<text x="470" y="40" class="lbl-sm">22.29 (web)</text>
+<text x="528" y="81" class="lbl-sm">23.73 max</text>
+<text x="340" y="212" class="lbl-sm">τ (N/mm²), zero at top and bottom</text>
+</svg>
+<figcaption>Fig. N14 — T-section (mm) and its shear stress distribution (not to scale across).</figcaption>
+</figure>
+      <ol class="steps">
+        <li>N.A. from the top: \( y_t = \dfrac{100\times12\times6 + 12\times88\times(12 + 44)}{1200 + 1056} = 29.40 \text{ mm} \).</li>
+        <li>\( I = \frac{100\times12^3}{12} + 1200(29.40 - 6)^2 + \frac{12\times88^3}{12} + 1056(56 - 29.40)^2 = 2.100\times10^6 \text{ mm}^4 \).</li>
+        <li>Junction (bottom of the flange): \( A\bar y = 1200\times(29.40 - 6) = 28\,085 \text{ mm}^3 \). In the flange (b = 100): \( \tau = \dfrac{20\,000\times28\,085}{2.100\times10^6\times100} = 2.67 \text{ N/mm}^2 \). In the web (b = 12): \( \tau = 2.67\times\dfrac{100}{12} = 22.29 \text{ N/mm}^2 \).</li>
+        <li>N.A.: \( A\bar y = 28\,085 + 12\times17.40\times\dfrac{17.40}{2} = 29\,903 \text{ mm}^3 \); \( \tau_{max} = \dfrac{20\,000\times29\,903}{2.100\times10^6\times12} = 23.73 \text{ N/mm}^2 \).</li>
+        <li>τ = 0 at the top and bottom fibres. The curve is parabolic in each part, with a sudden jump at the junction (the width changes from 100 to 12 mm).</li>
+      </ol>
+      <p class="final">Answer: y<sub>t</sub> = 29.40 mm; I = 2.100 × 10⁶ mm⁴; τ = 2.67 N/mm² (flange) and 22.29 N/mm² (web) at the junction; τ<sub>max</sub> = 23.73 N/mm² at the N.A.</p>
+    </article>
+
     <h3 id="sm-u3-practice">Practice problems</h3>
 
     <article class="num practice" id="sm-u3-p1">
@@ -1400,6 +1477,27 @@
       <h3>P6. A beam of circular section, 120 mm in diameter, carries a shear force of 40 kN. Find the average shear stress, the maximum shear stress, and the shear stress at 30 mm from the neutral axis.</h3>
       <p class="q-src">Syllabus topic</p>
       <p class="final">Answer: τ<sub>avg</sub> = 3.54 N/mm²; τ<sub>max</sub> = 4.72 N/mm²; τ (30 mm) = F(R² − y²)/(3I) = 3.54 N/mm²</p>
+    </article>
+
+    <article class="num practice" id="sm-u3-p7">
+      <h3>P7. An unsymmetrical I-section has a top flange 80 mm × 20 mm, a web 200 mm × 20 mm and a bottom flange 160 mm × 20 mm (overall depth 240 mm). It carries a shear force of 40 kN. Draw the shear stress distribution across the depth.</h3>
+      <p class="q-src">Class notes Ex 6.17</p>
+      <p class="final">Answer: N.A. 140 mm from the top; I = 68.05 × 10⁶ mm⁴; top junction 1.53 N/mm² (flange) and 6.11 N/mm² (web); τ<sub>max</sub> = 10.34 N/mm² at the N.A.; bottom junction 8.46 N/mm² (web) and 1.06 N/mm² (flange); zero at the top and bottom</p>
+    </article>
+    <article class="num practice" id="sm-u3-p8">
+      <h3>P8. A cantilever of 1 m span has a rectangular section 200 mm × 400 mm. Find the concentrated load at the free end that produces a maximum shear stress of 1.5 N/mm². For this load, find the maximum bending stress at the fixed end.</h3>
+      <p class="q-src">Class notes Ex 6.22</p>
+      <p class="final">Answer: W = 80 kN; M = 80 kN·m; σ<sub>max</sub> = 15 N/mm²</p>
+    </article>
+    <article class="num practice" id="sm-u3-p9">
+      <h3>P9. An I-section has flanges 200 mm × 10 mm, a web 8 mm thick and an overall depth of 400 mm. The permissible stress is 150 N/mm². Find its moment of resistance. Compare it with sections of the same area: (a) a square, (b) a rectangle with depth twice the width, (c) a circle.</h3>
+      <p class="q-src">Class notes Ex 6.6</p>
+      <p class="final">Answer: A = 7040 mm²; I = 188.71 × 10⁶ mm⁴; M<sub>R</sub> = 141.5 kN·m. Square: 14.77 kN·m (I-section 9.58 times stronger); rectangle d = 2b: 20.88 kN·m (6.78 times); circle: 12.50 kN·m (11.33 times)</p>
+    </article>
+    <article class="num practice" id="sm-u3-p10">
+      <h3>P10. A symmetrical I-section has flanges 180 mm × 10 mm, a web 8 mm thick and an overall depth of 500 mm. It is strengthened by a plate 240 mm × 12 mm on the compression (top) side. The permissible stress is 150 N/mm². Find the moment of resistance, and the UDL it can carry as a cantilever of 3 m span.</h3>
+      <p class="q-src">Class notes Ex 6.3</p>
+      <p class="final">Answer: N.A. 321.44 mm from the bottom; I = 425.95 × 10⁶ mm⁴; M<sub>R</sub> = 198.77 kN·m (y<sub>max</sub> = 321.44 mm, bottom); w = 44.17 kN/m</p>
     </article>
   </section>
 
